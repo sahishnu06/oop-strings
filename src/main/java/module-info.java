@@ -1,8 +1,8 @@
-module com.oopstrings.oopstrings {
+module com.oopstrings {
     requires javafx.controls;
     requires javafx.fxml;
 
 
-    opens com.oopstrings.oopstrings to javafx.fxml;
-    exports com.oopstrings.oopstrings;
+    opens com.oopstrings to javafx.fxml;
+    exports com.oopstrings;
 }

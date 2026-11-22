@@ -1,14 +1,17 @@
 package com.oopstrings;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
 public class MainLoginController {
     @FXML
-    private Label welcomeText;
+    private void loginAsStudent(ActionEvent event) {
+
+    }
 
     @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
+    private void loginAsCareerAdvisor(ActionEvent event) {
+
     }
 }

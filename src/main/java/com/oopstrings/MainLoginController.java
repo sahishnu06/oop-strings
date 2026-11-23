@@ -14,6 +14,7 @@ public class MainLoginController {
         try {
             Application.goToPage("student-login-view.fxml");
         } catch (IOException e) {
+            e.printStackTrace();
             errorLabel.setText("Login Failed - Could not find Student login page");
         }
     }
@@ -23,6 +24,7 @@ public class MainLoginController {
         try {
             Application.goToPage("career-advisor-login-view.fxml");
         } catch (IOException e) {
+            e.printStackTrace();
             errorLabel.setText("Login Failed - Could not find Career Advisor login page");
         }
     }

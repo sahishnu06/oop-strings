@@ -15,6 +15,8 @@ public class Application extends javafx.application.Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("main-login-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 400, 300);
+        scene.getRoot().requestFocus();
+
         stage.setTitle("Career and Skills Recommendation System");
         stage.setScene(scene);
         stage.show();
@@ -32,5 +34,7 @@ public class Application extends javafx.application.Application {
 
         Parent newRoot = FXMLLoader.load(newRootFXML);
         scene.setRoot(newRoot);
+
+        newRoot.requestFocus();
     }
 }

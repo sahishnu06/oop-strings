@@ -19,22 +19,22 @@ public class LoginController {
     @FXML
     private void loginAsStudent() {
 
-    };
+    }
 
     @FXML
     private void registerAsStudent() {
 
-    };
+    }
 
     @FXML
     private void loginAsCareerAdvisor() {
 
-    };
+    }
 
     @FXML
     private void registerAsCareerAdvisor() {
 
-    };
+    }
 
     @FXML
     private void goToPreviousMenu() {

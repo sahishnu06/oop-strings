@@ -2,8 +2,8 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
 <?import javafx.geometry.Insets?>
+
 <StackPane xmlns:fx="http://javafx.com/fxml"
            fx:controller="com.oopstrings.LoginController"
            stylesheets="@style.css">

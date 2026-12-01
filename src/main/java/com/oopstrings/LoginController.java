@@ -37,12 +37,7 @@ public class LoginController {
     }
 
     @FXML
-    private void goToPreviousMenu() {
-        try {
-            Application.goToPage("main-login-view.fxml");
-        } catch (IOException e) {
-            e.printStackTrace();
-            errorLabel.setText("Failed - Could not find main login page");
-        }
+    private void goToPreviousMenu() throws IOException {
+        Application.goToPage("main-login-view.fxml");
     }
 }

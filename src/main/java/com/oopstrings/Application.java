@@ -6,15 +6,16 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.net.URL;
+import java.util.Optional;
 
 public class Application extends javafx.application.Application {
     private static Stage primaryStage;
 
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("main-login-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 400, 300);
+        FXMLLoader fxml = new FXMLLoader(Application.class.getResource("student-dashboard-view.fxml"));
+
+        Scene scene = new Scene(fxml.load(), 800, 600);
         scene.getRoot().requestFocus();
 
         stage.setTitle("Career and Skills Recommendation System");
@@ -25,16 +26,15 @@ public class Application extends javafx.application.Application {
     }
 
     public static void goToPage(String url) throws IOException {
-        Scene scene = primaryStage.getScene();
+        FXMLLoader fxml = new FXMLLoader(Application.class.getResource(url));
 
-        URL newRootFXML = Application.class.getResource(url);
-        if (newRootFXML == null) {
-            throw new IOException("FXML file not found");
-        }
+        double width = primaryStage.getScene().getWidth();
+        double height = primaryStage.getScene().getHeight();
+        Scene scene = new Scene(fxml.load(), width, height);
 
-        Parent newRoot = FXMLLoader.load(newRootFXML);
-        scene.setRoot(newRoot);
+        scene.getRoot().requestFocus();
 
-        newRoot.requestFocus();
+        primaryStage.setScene(scene);
+
     }
 }

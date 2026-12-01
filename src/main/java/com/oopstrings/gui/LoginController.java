@@ -1,5 +1,6 @@
-package com.oopstrings;
+package com.oopstrings.gui;
 
+import com.oopstrings.Application;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -18,12 +19,12 @@ public class LoginController {
 
     @FXML
     private void loginAsStudent() throws IOException {
-        Application.goToPage("student-dashboard-view.fxml");
+        Application.goToPage("views/student-dashboard-view.fxml");
     }
 
     @FXML
     private void registerAsStudent() throws IOException {
-        Application.goToPage("student-dashboard-view.fxml");
+        Application.goToPage("views/student-dashboard-view.fxml");
     }
 
     @FXML
@@ -38,6 +39,6 @@ public class LoginController {
 
     @FXML
     private void goToPreviousMenu() throws IOException {
-        Application.goToPage("main-login-view.fxml");
+        Application.goToPage("views/main-login-view.fxml");
     }
 }

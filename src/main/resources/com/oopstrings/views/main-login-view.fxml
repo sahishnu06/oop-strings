@@ -8,8 +8,8 @@
 
 <VBox alignment="CENTER" spacing="10"
       xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.oopstrings.MainLoginController"
-      stylesheets="@style.css">
+      fx:controller="com.oopstrings.gui.MainLoginController"
+      stylesheets="@../style.css">
     <padding>
         <Insets bottom="10" left="10" right="10" top="10"/>
     </padding>

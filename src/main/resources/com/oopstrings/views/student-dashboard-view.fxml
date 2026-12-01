@@ -7,8 +7,8 @@
 
 <?import javafx.scene.layout.FlowPane?>
 <VBox xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.oopstrings.StudentDashboardController"
-      stylesheets="@style.css"
+      fx:controller="com.oopstrings.gui.StudentDashboardController"
+      stylesheets="@../style.css"
       spacing="10">
     <padding>
         <Insets bottom="10" left="10" right="10" top="10"/>

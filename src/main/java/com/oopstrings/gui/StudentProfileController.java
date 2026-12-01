@@ -1,5 +1,6 @@
-package com.oopstrings;
+package com.oopstrings.gui;
 
+import com.oopstrings.Application;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -37,7 +38,7 @@ public class StudentProfileController {
 
     @FXML
     private void goToPreviousMenu() throws IOException {
-        Application.goToPage("student-dashboard-view.fxml");
+        Application.goToPage("views/student-dashboard-view.fxml");
     }
 
     @FXML

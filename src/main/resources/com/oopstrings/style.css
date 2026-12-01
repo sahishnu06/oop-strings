@@ -1,3 +1,7 @@
 .label.error {
     -fx-text-fill: red;
 }
+
+.label.heading {
+    -fx-font-weight: bold;
+}

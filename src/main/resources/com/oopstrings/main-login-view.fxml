@@ -21,6 +21,4 @@
         <Button text="Login as Student" onAction="#loginAsStudent"/>
         <Button text="Login as Career Advisor" onAction="#loginAsCareerAdvisor"/>
     </HBox>
-
-    <Label fx:id="errorLabel" styleClass="error"/>
 </VBox>

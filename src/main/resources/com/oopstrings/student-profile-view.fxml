@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.oopstrings.StudentProfileController"
+      stylesheets="@style.css"
+      spacing="10"
+      fx:id="root">
+    <padding>
+        <Insets bottom="10" left="10" right="10" top="10"/>
+    </padding>
+
+    <StackPane>
+        <padding>
+            <Insets bottom="20"/>
+        </padding>
+
+        <Button text="Back" onAction="#goToPreviousMenu" StackPane.alignment="TOP_LEFT"/>
+        <Label text="Student Profile" styleClass="heading"/>
+    </StackPane>
+
+    <Label text="Qualifications" styleClass="heading"/>
+    <ListView editable="true" orientation="HORIZONTAL" prefHeight="50"/>
+    <Button text="Add" onAction="#addCell"/>
+    <Separator/>
+
+    <Label text="Skill Proficiencies" styleClass="heading"/>
+    <TableView editable="true" prefHeight="50"/>
+    <Button text="Add" onAction="#addCell"/>
+    <Separator/>
+
+    <Label text="Interests" styleClass="heading"/>
+    <ListView editable="true" orientation="HORIZONTAL" prefHeight="50"/>
+    <Button text="Add" onAction="#addCell"/>
+    <Separator/>
+
+    <Button text="Delete Selected" onAction="#deleteSelected"/>
+</VBox>

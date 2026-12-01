@@ -17,13 +17,13 @@ public class LoginController {
     private Label errorLabel;
 
     @FXML
-    private void loginAsStudent() {
-
+    private void loginAsStudent() throws IOException {
+        Application.goToPage("student-dashboard-view.fxml");
     }
 
     @FXML
-    private void registerAsStudent() {
-
+    private void registerAsStudent() throws IOException {
+        Application.goToPage("student-dashboard-view.fxml");
     }
 
     @FXML

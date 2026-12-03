@@ -1,5 +1,6 @@
 package careerapp.gui;
 
+import careerapp.Application;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -24,17 +25,21 @@ public class RegisterAccountController {
 
     @FXML
     private void initialize() {
-        roleGroup.selectToggle(studentRole);
-        roleGroup.selectedToggleProperty().addListener((observable, oldValue, newValue) -> {
+        roleGroup.selectedToggleProperty().addListener((_, oldValue, newValue) -> {
             if (newValue == null) {
                 oldValue.setSelected(true);
             }
         });
+        roleGroup.selectToggle(studentRole);
     }
 
     @FXML
-    private void registerAccount() {
-
+    private void registerAccount() throws IOException {
+        if (roleGroup.getSelectedToggle() ==  studentRole) {
+            Application.goToPage("/views/student-dashboard-view.fxml");
+        } else if (roleGroup.getSelectedToggle() ==  careerAdvisorRole) {
+            Application.goToPage("/views/career-advisor-dashboard-view.fxml");
+        }
     }
 
     @FXML

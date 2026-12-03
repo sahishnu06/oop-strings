@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      stylesheets="@../style.css"
+      fx:controller="careerapp.gui.CareerAdvisorDashboardController"
+      fx:id="root">
+    <BorderPane styleClass="gray">
+        <padding>
+            <Insets topRightBottomLeft="10"/>
+        </padding>
+
+        <top>
+            <VBox spacing="10" maxWidth="150">
+                <Label text="Career Advisor Dashboard" styleClass="subheading" wrapText="true"/>
+
+                <fx:define>
+                    <ToggleGroup fx:id="menuGroup"/>
+                </fx:define>
+
+                <ToggleButton fx:id="manageCareersMenu" text="Career Profiles" alignment="CENTER_LEFT" prefWidth="Infinity" toggleGroup="$menuGroup"/>
+                <ToggleButton fx:id="manageLearningResourcesMenu" text="Learning Resources" alignment="CENTER_LEFT" prefWidth="Infinity" toggleGroup="$menuGroup"/>
+                <ToggleButton fx:id="viewStudentRecommendationsMenu" text="Student Recommendations" alignment="CENTER_LEFT" prefWidth="Infinity" toggleGroup="$menuGroup"/>
+                <ToggleButton fx:id="careerAdvisorAccountMenu" text="Account" alignment="CENTER_LEFT" prefWidth="Infinity" toggleGroup="$menuGroup"/>
+            </VBox>
+        </top>
+        <bottom>
+            <Button onAction="#logout" text="Log out"/>
+        </bottom>
+    </BorderPane>
+
+    <Pane HBox.hgrow="ALWAYS"/>
+</HBox>

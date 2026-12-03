@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            stylesheets="@../style.css"
+            fx:controller="careerapp.gui.LoginController"
+            fx:id="root">
+    <center>
+        <Group>
+            <VBox spacing="10" maxWidth="300" styleClass="border">
+                <padding>
+                    <Insets topRightBottomLeft="30"/>
+                </padding>
+
+                <Label text="Log in" styleClass="heading"/>
+
+                <Label text="You will be taken to your Student or Career Adviser area." wrapText="true"/>
+
+                <VBox>
+                    <Label text="Email"/>
+                    <TextField fx:id="emailInput" promptText="name@example.ac.uk"/>
+                </VBox>
+
+                <VBox>
+                    <Label text="Password"/>
+                    <PasswordField fx:id="passwordInput" promptText="Enter your password"/>
+                </VBox>
+
+                <Button onAction="#login" text="Log in" prefWidth="Infinity"/>
+
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="New here?"/>
+                    <Hyperlink onAction="#goToRegisterAccountMenu" text="Register an account"/>
+                </HBox>
+            </VBox>
+        </Group>
+    </center>
+</BorderPane>

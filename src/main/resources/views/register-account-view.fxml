@@ -7,7 +7,8 @@
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             stylesheets="@../style.css"
-            fx:controller="careerapp.gui.RegisterAccountController">
+            fx:controller="careerapp.gui.RegisterAccountController"
+            fx:id="root">
     <center>
         <Group>
             <VBox spacing="10" maxWidth="300" styleClass="border">

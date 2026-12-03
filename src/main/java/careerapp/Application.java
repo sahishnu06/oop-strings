@@ -16,7 +16,7 @@ public class Application extends javafx.application.Application {
         Scene scene = new Scene(fxml.load(), 800, 600);
         scene.getRoot().requestFocus();
 
-        stage.setTitle("Career and Skills Recommendation System");
+        stage.setTitle("AI-Assisted Career and Skills Recommendation System");
         stage.setScene(scene);
         stage.show();
 

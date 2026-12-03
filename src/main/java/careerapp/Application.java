@@ -7,13 +7,16 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class Application extends javafx.application.Application {
+    public static final int SCENE_WIDTH = 800;
+    public static final int SCENE_HEIGHT = 600;
+
     private static Stage primaryStage;
 
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxml = new FXMLLoader(getClass().getResource("/views/register-account-view.fxml"));
 
-        Scene scene = new Scene(fxml.load(), 800, 600);
+        Scene scene = new Scene(fxml.load(), SCENE_WIDTH, SCENE_HEIGHT);
         scene.getRoot().requestFocus();
 
         stage.setTitle("AI-Assisted Career and Skills Recommendation System");
@@ -25,14 +28,8 @@ public class Application extends javafx.application.Application {
 
     public static void goToPage(String url) throws IOException {
         FXMLLoader fxml = new FXMLLoader(Application.class.getResource(url));
-
-        double width = primaryStage.getScene().getWidth();
-        double height = primaryStage.getScene().getHeight();
-        Scene scene = new Scene(fxml.load(), width, height);
-
+        Scene scene = new Scene(fxml.load(), SCENE_WIDTH, SCENE_HEIGHT);
         scene.getRoot().requestFocus();
-
         primaryStage.setScene(scene);
-
     }
 }

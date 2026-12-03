@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            stylesheets="@../style.css"
+            fx:controller="careerapp.gui.RegisterAccountController">
+    <center>
+        <Group>
+            <VBox spacing="10" maxWidth="300" styleClass="border">
+                <padding>
+                    <Insets topRightBottomLeft="30"/>
+                </padding>
+
+                <fx:define>
+                    <ToggleGroup fx:id="roleGroup"/>
+                </fx:define>
+
+                <Label text="Create your account" styleClass="heading"/>
+
+                <Label text="Choose your role to get the right tools."/>
+                <HBox alignment="CENTER" spacing="10">
+                    <ToggleButton fx:id="studentRole" text="Student" HBox.hgrow="ALWAYS" maxWidth="Infinity" toggleGroup="$roleGroup"/>
+                    <ToggleButton fx:id="careerAdvisorRole" text="Career Advisor" HBox.hgrow="ALWAYS" maxWidth="Infinity" toggleGroup="$roleGroup"/>
+                </HBox>
+
+                <VBox>
+                    <Label text="Full Name"/>
+                    <TextField fx:id="nameInput" promptText="Enter your full name"/>
+                </VBox>
+
+                <VBox>
+                    <Label text="Email"/>
+                    <TextField fx:id="emailInput" promptText="name@example.ac.uk"/>
+                </VBox>
+
+                <VBox>
+                    <Label text="Password"/>
+                    <PasswordField fx:id="passwordInput" promptText="At least 8 characters"/>
+                </VBox>
+
+                <VBox>
+                    <Label text="Confirm password"/>
+                    <PasswordField fx:id="confirmPasswordInput" promptText="Re-enter password"/>
+                </VBox>
+
+                <Button onAction="#registerAccount" text="Register account" prefWidth="Infinity"/>
+
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Already registered?"/>
+                    <Hyperlink onAction="#goToLoginMenu" text="Log in"/>
+                </HBox>
+            </VBox>
+        </Group>
+    </center>
+</BorderPane>

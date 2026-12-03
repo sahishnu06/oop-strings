@@ -1,6 +1,6 @@
-package com.oopstrings.gui;
+package careerapp.gui;
 
-import com.oopstrings.Application;
+import careerapp.Application;
 import javafx.fxml.FXML;
 
 import java.io.IOException;

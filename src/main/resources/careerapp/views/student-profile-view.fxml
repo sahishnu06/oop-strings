@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.oopstrings.gui.StudentProfileController"
+      fx:controller="careerapp.gui.StudentProfileController"
       stylesheets="@../style.css"
       spacing="10"
       fx:id="root">

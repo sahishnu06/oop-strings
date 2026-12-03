@@ -1,6 +1,6 @@
-package com.oopstrings.gui;
+package careerapp.gui;
 
-import com.oopstrings.Application;
+import careerapp.Application;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;

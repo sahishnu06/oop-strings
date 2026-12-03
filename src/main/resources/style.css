@@ -7,8 +7,18 @@
     -fx-font-size: 16;
 }
 
+.subheading {
+    -fx-font-weight: bold;
+    -fx-font-size: 14;
+}
+
+
 .border {
     -fx-border-color: gray;
     -fx-border-width: 1px;
     -fx-border-radius: 5px;
+}
+
+.gray {
+    -fx-background-color: lightgray;
 }

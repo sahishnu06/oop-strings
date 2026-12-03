@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="career_app" uuid="ac8efae7-d466-4a32-bbb2-6d5d9861b241">
+    <data-source source="LOCAL" name="career_app" uuid="272b3284-f788-4ae3-831e-7383e7459a37">
       <driver-ref>sqlite.xerial</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.sqlite.JDBC</jdbc-driver>
-      <jdbc-url>jdbc:sqlite:career_app</jdbc-url>
+      <jdbc-url>jdbc:sqlite:$PROJECT_DIR$/career_app.db</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
   </component>

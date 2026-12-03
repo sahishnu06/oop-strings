@@ -11,7 +11,7 @@ public class Application extends javafx.application.Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxml = new FXMLLoader(Application.class.getResource("views/register-account-view.fxml"));
+        FXMLLoader fxml = new FXMLLoader(Application.class.getResource("/views/register-account-view.fxml"));
 
         Scene scene = new Scene(fxml.load(), 800, 600);
         scene.getRoot().requestFocus();

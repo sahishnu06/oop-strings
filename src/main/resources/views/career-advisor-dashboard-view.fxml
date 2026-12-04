@@ -24,7 +24,7 @@
                 <ToggleButton fx:id="manageCareersMenu" text="Career Profiles" alignment="CENTER_LEFT" prefWidth="Infinity" toggleGroup="$menuGroup"/>
                 <ToggleButton fx:id="manageLearningResourcesMenu" text="Learning Resources" alignment="CENTER_LEFT" prefWidth="Infinity" toggleGroup="$menuGroup"/>
                 <ToggleButton fx:id="viewStudentRecommendationsMenu" text="Student Recommendations" alignment="CENTER_LEFT" prefWidth="Infinity" toggleGroup="$menuGroup"/>
-                <ToggleButton fx:id="careerAdvisorAccountMenu" text="Account" alignment="CENTER_LEFT" prefWidth="Infinity" toggleGroup="$menuGroup"/>
+                <ToggleButton fx:id="accountDetailsMenu" text="Account" alignment="CENTER_LEFT" prefWidth="Infinity" toggleGroup="$menuGroup"/>
             </VBox>
         </top>
         <bottom>

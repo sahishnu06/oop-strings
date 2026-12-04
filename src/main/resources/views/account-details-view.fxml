@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      stylesheets="@../style.css"
+      fx:controller="careerapp.gui.AccountDetailsController"
+
+      spacing="20">
+    <padding>
+        <Insets topRightBottomLeft="20"/>
+    </padding>
+
+    <Label text="Account details" styleClass="heading"/>
+
+    <VBox styleClass="border" spacing="10">
+        <padding>
+            <Insets topRightBottomLeft="10"/>
+        </padding>
+
+        <Label text="Personal details" styleClass="subheading"/>
+
+        <VBox>
+            <Label text="Full name"/>
+            <TextField fx:id="nameInput"/>
+        </VBox>
+
+        <VBox>
+            <Label text="Email"/>
+            <TextField fx:id="emailInput"/>
+        </VBox>
+
+        <HBox spacing="10">
+            <Button onAction="#saveChanges" text="Save changes"/>
+            <Button onAction="#cancelChanges" text="Cancel"/>
+        </HBox>
+    </VBox>
+
+    <VBox styleClass="border" spacing="10">
+        <padding>
+            <Insets topRightBottomLeft="10"/>
+        </padding>
+
+        <Label text="Change password" styleClass="subheading"/>
+
+        <VBox>
+            <Label text="Current password"/>
+            <PasswordField fx:id="oldPasswordInput" promptText="Enter current password"/>
+        </VBox>
+
+        <VBox>
+            <Label text="New password"/>
+            <PasswordField fx:id="newPasswordInput" promptText="Enter new password"/>
+        </VBox>
+
+        <Button onAction="#updatePassword" text="Update password"/>
+    </VBox>
+</VBox>

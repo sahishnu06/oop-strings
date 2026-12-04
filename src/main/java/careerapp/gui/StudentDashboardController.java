@@ -12,11 +12,13 @@ public class StudentDashboardController extends BaseDashboardController {
     @FXML private ToggleButton recommendationsMenu;
     @FXML private ToggleButton browseLearningResourcesMenu;
     @FXML private ToggleButton shortlistMenu;
-    @FXML private ToggleButton studentAccountMenu;
+    @FXML private ToggleButton accountDetailsMenu;
 
     @FXML
     protected void initialize() throws IOException {
         super.initialize();
+
+        addMenu(accountDetailsMenu, "/views/account-details-view.fxml");
 
         menuGroup.selectToggle(studentProfileMenu);
     }

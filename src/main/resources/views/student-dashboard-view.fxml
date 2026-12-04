@@ -27,7 +27,7 @@
                 <ToggleButton fx:id="recommendationsMenu" text="Recommendations" alignment="CENTER_LEFT" prefWidth="Infinity" toggleGroup="$menuGroup"/>
                 <ToggleButton fx:id="browseLearningResourcesMenu" text="Learning Resources" alignment="CENTER_LEFT" prefWidth="Infinity" toggleGroup="$menuGroup"/>
                 <ToggleButton fx:id="shortlistMenu" text="Shortlist" alignment="CENTER_LEFT" prefWidth="Infinity" toggleGroup="$menuGroup"/>
-                <ToggleButton fx:id="studentAccountMenu" text="Account" alignment="CENTER_LEFT" prefWidth="Infinity" toggleGroup="$menuGroup"/>
+                <ToggleButton fx:id="accountDetailsMenu" text="Account" alignment="CENTER_LEFT" prefWidth="Infinity" toggleGroup="$menuGroup"/>
             </VBox>
         </top>
         <bottom>

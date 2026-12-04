@@ -9,11 +9,13 @@ public class CareerAdvisorDashboardController extends BaseDashboardController {
     @FXML private ToggleButton manageCareersMenu;
     @FXML private ToggleButton manageLearningResourcesMenu;
     @FXML private ToggleButton viewStudentRecommendationsMenu;
-    @FXML private ToggleButton careerAdvisorAccountMenu;
+    @FXML private ToggleButton accountDetailsMenu;
 
     @FXML
     protected void initialize() throws IOException {
         super.initialize();
+
+        addMenu(accountDetailsMenu, "/views/account-details-view.fxml");
 
         menuGroup.selectToggle(manageCareersMenu);
     }

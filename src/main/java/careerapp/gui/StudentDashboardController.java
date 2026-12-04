@@ -18,6 +18,7 @@ public class StudentDashboardController extends BaseDashboardController {
     protected void initialize() throws IOException {
         super.initialize();
 
+        addMenu(studentProfileMenu, "/views/student-profile-view.fxml");
         addMenu(accountDetailsMenu, "/views/account-details-view.fxml");
 
         menuGroup.selectToggle(studentProfileMenu);

@@ -1,42 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-
-<VBox xmlns:fx="http://javafx.com/fxml"
-      fx:controller="careerapp.gui.StudentProfileController"
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import careerapp.gui.ListInput?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
       stylesheets="@../style.css"
-      spacing="10"
-      fx:id="root">
+      fx:controller="careerapp.gui.StudentProfileController"
+
+      spacing="20">
     <padding>
-        <Insets bottom="10" left="10" right="10" top="10"/>
+        <Insets topRightBottomLeft="20"/>
     </padding>
 
-    <StackPane>
+    <Label text="Personal profile" styleClass="heading"/>
+
+    <VBox styleClass="border" spacing="10">
         <padding>
-            <Insets bottom="20"/>
+            <Insets topRightBottomLeft="10"/>
         </padding>
 
-        <Button text="Back" onAction="#goToPreviousMenu" StackPane.alignment="TOP_LEFT"/>
-        <Label text="Student Profile" styleClass="heading"/>
-    </StackPane>
+        <Label text="Study details" styleClass="subheading"/>
 
-    <Label text="Qualifications" styleClass="heading"/>
-    <ListView editable="true" orientation="HORIZONTAL" prefHeight="50"/>
-    <Button text="Add" onAction="#addCell"/>
-    <Separator/>
+        <HBox spacing="10">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Course"/>
+                <TextField fx:id="courseInput"/>
+            </VBox>
 
-    <Label text="Skill Proficiencies" styleClass="heading"/>
-    <TableView editable="true" prefHeight="50"/>
-    <Button text="Add" onAction="#addCell"/>
-    <Separator/>
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Year of study"/>
+                <TextField fx:id="yearOfStudyInput"/>
+            </VBox>
+        </HBox>
+    </VBox>
 
-    <Label text="Interests" styleClass="heading"/>
-    <ListView editable="true" orientation="HORIZONTAL" prefHeight="50"/>
-    <Button text="Add" onAction="#addCell"/>
-    <Separator/>
+    <VBox styleClass="border" spacing="10">
+        <padding>
+            <Insets topRightBottomLeft="10"/>
+        </padding>
 
-    <Button text="Delete Selected" onAction="#deleteSelected"/>
+        <Label text="Interests, preferences and qualifications" styleClass="subheading"/>
+
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="Interests"/>
+            <ListInput fx:id="interestsInput" alignment="CENTER_LEFT" spacing="10"/>
+        </VBox>
+
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="Career Preferences"/>
+            <ListInput fx:id="careersInput" alignment="CENTER_LEFT" spacing="10"/>
+        </VBox>
+
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="Qualifications"/>
+            <ListInput fx:id="qualificationsInput" alignment="CENTER_LEFT" spacing="10"/>
+        </VBox>
+    </VBox>
+
+    <HBox spacing="10">
+        <Button onAction="#saveChanges" text="Save profile"/>
+        <Button onAction="#goToSkillProficiencyMenu" text="Next: rate you skills"/>
+    </HBox>
+
+    <Label fx:id="infoLabel" disable="true"/>
 </VBox>

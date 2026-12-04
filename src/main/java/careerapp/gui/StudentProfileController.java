@@ -1,66 +1,60 @@
 package careerapp.gui;
 
 import careerapp.Application;
-import javafx.event.ActionEvent;
+import careerapp.model.CareerProfile;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.cell.TextFieldListCell;
-import javafx.scene.control.cell.TextFieldTableCell;
-import javafx.scene.layout.VBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 
-import java.io.IOException;
+import java.util.List;
+import java.util.stream.Collectors;
 
-public class StudentProfileController {
-    @FXML
-    private VBox root;
+public class StudentProfileController implements DashboardMenu {
+    @FXML private TextField yearOfStudyInput;
+    @FXML private TextField courseInput;
+
+    @FXML private ListInput<String> interestsInput;
+    @FXML private ListInput<String> qualificationsInput;
+    @FXML private ListInput<CareerProfile> careersInput;
+
+    @FXML private Label infoLabel;
+
+    private BaseDashboardController dashboardController;
 
     @FXML
     private void initialize() {
-        for (Node child : root.getChildren()) {
-            if (child instanceof ListView<?> listView) {
-                @SuppressWarnings("unchecked")
-                ListView<String> stringListView = (ListView<String>) listView;
+        List<CareerProfile> careers = Application.dataStore.careers().findAll();
 
-                stringListView.setCellFactory(TextFieldListCell.forListView());
-            } else if (child instanceof TableView<?> tableView) {
-                for (TableColumn<?, ?> tableColumn : tableView.getColumns()) {
-                    @SuppressWarnings("unchecked")
-                    TableColumn<Object, String> stringTableColumn = (TableColumn<Object, String>) tableColumn;
+        interestsInput.setChoices(careers
+                .stream()
+                .flatMap(career -> career.getRelatedInterests().stream())
+                .distinct()
+                .collect(Collectors.toCollection(FXCollections::observableArrayList))
+        );
+        qualificationsInput.setChoices(careers
+                .stream()
+                .flatMap(career -> career.getRequiredQualifications().stream())
+                .collect(Collectors.toCollection(FXCollections::observableArrayList))
+        );
+        careersInput.setChoices(FXCollections.observableArrayList(careers));
 
-                    stringTableColumn.setCellFactory(TextFieldTableCell.forTableColumn());
-                }
-            }
-        }
     }
 
     @FXML
-    private void goToPreviousMenu() throws IOException {
-        Application.goToPage("views/student-dashboard-view.fxml");
+    private void saveChanges() {
+        infoLabel.setText("Changes saved successfully.");
+        infoLabel.getStyleClass().add("success");
+        infoLabel.setVisible(true);
     }
 
     @FXML
-    private void addCell(ActionEvent event) {
-        int parentIndex = root.getChildren().indexOf((Node) event.getSource());
-        Node previousNode = root.getChildren().get(parentIndex - 1);
-
-        if (!(previousNode instanceof ListView<?> listView)) {
-            return;
-        }
-        @SuppressWarnings("unchecked")
-        ListView<String> stringListView = (ListView<String>) listView;
-
-        stringListView.getItems().add("unnamed");
+    private void goToSkillProficiencyMenu() {
+        dashboardController.goToMenu(1);
     }
 
-    @FXML
-    private void deleteSelected() {
-        for (Node child : root.getChildren()) {
-            if (child instanceof ListView<?> listView) {
-                listView.getItems().remove(listView.getSelectionModel().getSelectedItem());
-            }
-        }
+    @Override
+    public void setDashboardController(BaseDashboardController controller) {
+        dashboardController = controller;
     }
 }

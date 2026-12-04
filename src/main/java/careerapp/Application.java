@@ -1,5 +1,7 @@
 package careerapp;
 
+import careerapp.dao.DataStore;
+import careerapp.db.DatabaseManager;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -9,6 +11,8 @@ import java.io.IOException;
 public class Application extends javafx.application.Application {
     public static final int SCENE_WIDTH = 800;
     public static final int SCENE_HEIGHT = 600;
+
+    public static final DataStore dataStore = new DataStore(new DatabaseManager());
 
     private static Stage primaryStage;
 

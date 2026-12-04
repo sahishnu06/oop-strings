@@ -19,13 +19,13 @@ src/main/java/careerapp/
     model/   UserAccount, StudentProfile, ...       (2. Model, authentication and validation)
     auth/    login, password hashing, validation    (2.)
     service/ RecommendationService, strategies      (3. Recommendation engine and services)
-    gui/      JavaFX / Swing screens and Main       (4. GUI Controllers)
+    gui/     JavaFX controllers and Application     (4. GUI)
 src/main/resources/
     db/
         schema.sql    all tables
         seed.sql      starter careers, skills, resources
-    views/            GUI views
-    style.css         GUI style
+    views/            JavaFX views
+    style.css         JavaFX style
 src/test/java/careerapp/   unit tests
 docs/DATABASE.md           tables, ER diagram, how to use the DAOs
 ```

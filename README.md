@@ -4,7 +4,7 @@ MOD004881 group project (Element 010).
 
 ## Running it
 
-Requirements: JDK 17 or newer. Open the folder in IntelliJ IDEA (or NetBeans / Eclipse) as a
+Requirements: JDK 25 or newer. Open the folder in IntelliJ IDEA (or NetBeans / Eclipse) as a
 **Maven project**; the IDE downloads the dependencies from `pom.xml`.
 
 Run the tests: right-click `src/test/java` > Run All Tests, or `mvn test` from a terminal.
@@ -19,10 +19,13 @@ src/main/java/careerapp/
     model/   UserAccount, StudentProfile, ...       (2. Model, authentication and validation)
     auth/    login, password hashing, validation    (2.)
     service/ RecommendationService, strategies      (3. Recommendation engine and services)
-    ui/      JavaFX / Swing screens and Main        (4. GUI)
-src/main/resources/db/
-    schema.sql   all tables
-    seed.sql     starter careers, skills, resources
+    gui/      JavaFX / Swing screens and Main       (4. GUI Controllers)
+src/main/resources/
+    db/
+        schema.sql    all tables
+        seed.sql      starter careers, skills, resources
+    views/            GUI views
+    style.css         GUI style
 src/test/java/careerapp/   unit tests
 docs/DATABASE.md           tables, ER diagram, how to use the DAOs
 ```
@@ -34,7 +37,7 @@ docs/DATABASE.md           tables, ER diagram, how to use the DAOs
 | 1. Database and DAOs | |
 | 2. Model, authentication and validation | |
 | 3. Recommendation engine and services | |
-| 4. GUI, screenshots and report | |
+| 4. GUI, screenshots and report | Brian Mawson|
 
 ## Git workflow
 

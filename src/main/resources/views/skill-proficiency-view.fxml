@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import careerapp.gui.ListInput?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      stylesheets="@../style.css"
+      fx:controller="careerapp.gui.SkillProficiencyController"
+
+      spacing="20">
+    <padding>
+        <Insets topRightBottomLeft="20"/>
+    </padding>
+
+    <Label text="Skill proficiency" styleClass="heading"/>
+
+    <VBox styleClass="border" spacing="10">
+        <padding>
+            <Insets topRightBottomLeft="10"/>
+        </padding>
+
+        <VBox>
+            <Label text="Add a skill"/>
+            <HBox spacing="10">
+                <ComboBox fx:id="skillInput"/>
+                <Button onAction="#addSkill" text="Add skill"/>
+            </HBox>
+        </VBox>
+
+        <VBox fx:id="skillsList" spacing="10"/>
+    </VBox>
+
+    <Button onAction="#saveSkills" text="Save skills"/>
+
+    <Label fx:id="infoLabel" disable="true"/>
+</VBox>

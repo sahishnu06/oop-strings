@@ -19,6 +19,7 @@ public class StudentDashboardController extends BaseDashboardController {
         super.initialize();
 
         addMenu(studentProfileMenu, "/views/student-profile-view.fxml");
+        addMenu(skillProficiencyMenu, "/views/skill-proficiency-view.fxml");
         addMenu(accountDetailsMenu, "/views/account-details-view.fxml");
 
         menuGroup.selectToggle(studentProfileMenu);

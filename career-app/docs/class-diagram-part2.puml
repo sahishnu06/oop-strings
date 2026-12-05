@@ -1,0 +1,199 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+hide empty members
+title Part 2: Model, authentication and validation
+
+package model {
+  abstract class Entity {
+    - id : int
+    + getId() : int
+    + setId(id : int)
+    + isNew() : boolean
+  }
+  abstract class User {
+    - fullName : String
+    - email : String
+    - passwordHash : String
+    - createdAt : LocalDateTime
+    + {abstract} getRole() : Role
+    + {abstract} getPermissions() : Set<Permission>
+    + {abstract} getWelcomeMessage() : String
+    + hasPermission(p : Permission) : boolean
+  }
+  class Student {
+    - course : String
+    - yearOfStudy : int
+    + getProficiency(s : Skill) : ProficiencyLevel
+    + rateSkill(s : Skill, l : ProficiencyLevel)
+    + removeSkill(s : Skill)
+    + hasSkills() : boolean
+  }
+  class CareerAdviser {
+    - department : String
+  }
+  abstract class NamedEntity {
+    - name : String
+    + compareTo(o : NamedEntity) : int
+  }
+  class Skill {
+    - category : String
+  }
+  class Sector
+  class Interest
+  class Qualification {
+    - title : String
+    - institution : String
+    - level : String
+    - yearAwarded : int
+  }
+  class SkillRating {
+    - level : ProficiencyLevel
+  }
+  class Career {
+    - title : String
+    - description : String
+    - averageSalary : int
+    + getTotalWeight() : int
+  }
+  class SkillRequirement {
+    - requiredLevel : ProficiencyLevel
+    - weight : int
+  }
+  class LearningResource {
+    - title : String
+    - provider : String
+    - url : String
+    - type : ResourceType
+  }
+  class SkillComparison {
+    - studentLevel : ProficiencyLevel
+    - requiredLevel : ProficiencyLevel
+    + isMet() : boolean
+    + getShortfall() : int
+  }
+  class RecommendationResult {
+    - score : double
+    - rank : int
+    + getMatchedSkills() : List<SkillComparison>
+    + getSkillGaps() : List<SkillComparison>
+    + getMatchBand() : String
+  }
+  class RecommendationRun {
+    - studentId : int
+    - strategyName : String
+    - createdAt : LocalDateTime
+    + getTopResult() : RecommendationResult
+  }
+  class ShortlistEntry {
+    - addedAt : LocalDateTime
+  }
+  enum Role {
+    STUDENT
+    CAREER_ADVISER
+  }
+  enum Permission
+  enum ProficiencyLevel {
+    NONE..EXPERT (0-5)
+    + fromValue(v : int) : ProficiencyLevel
+  }
+  enum ResourceType
+}
+
+package auth {
+  interface UserRepository <<interface>> {
+    + findById(id : int) : Optional<User>
+    + findByEmail(email : String) : Optional<User>
+    + findAll() : List<User>
+    + create(u : User) : User
+    + update(u : User)
+    + delete(id : int)
+  }
+  class InMemoryUserRepository
+  class AuthService {
+    + register(name, email, pw, confirm, role : Role) : User
+    + login(email : String, pw : String) : User
+    + logout()
+    + updateDetails(u : User, name, email)
+    + changePassword(u : User, old, new, confirm)
+    + deleteAccount(u : User, pw : String)
+    + {static} createUser(r : Role, name, email) : User
+  }
+  class Session <<static>> {
+    - {static} currentUser : User
+    + {static} require(p : Permission) : User
+    + {static} currentUser() : Optional<User>
+    + {static} end()
+  }
+  class PasswordHasher <<utility>> {
+    + {static} hash(pw : String) : String
+    + {static} verify(pw : String, stored : String) : boolean
+  }
+}
+
+package util {
+  class Validator <<utility>> {
+    + {static} validateName(s) : String
+    + {static} validateEmail(s) : String
+    + {static} validatePassword(s)
+    + {static} parseInt(text, field, min, max) : int
+    + {static} validateStudentProfile(s : Student)
+    + {static} validateCareer(c : Career)
+    + {static} validateResource(r : LearningResource)
+  }
+}
+
+package exception {
+  abstract class CareerAppException
+  class ValidationException
+  class AuthenticationException
+  class AuthorizationException
+  class DataAccessException
+  class RuntimeException
+}
+
+Entity <|-- User
+Entity <|-- NamedEntity
+Entity <|-- Qualification
+Entity <|-- Career
+Entity <|-- LearningResource
+Entity <|-- RecommendationRun
+User <|-- Student
+User <|-- CareerAdviser
+NamedEntity <|-- Skill
+NamedEntity <|-- Sector
+NamedEntity <|-- Interest
+
+Student "1" *-- "0..*" Qualification
+Student "1" *-- "0..*" SkillRating
+Student "0..*" o-- "0..*" Interest
+Student "0..*" o-- "0..*" Sector : prefers >
+SkillRating "0..*" --> "1" Skill
+Career "0..*" --> "1" Sector
+Career "1" *-- "1..*" SkillRequirement
+Career "0..*" o-- "0..*" Interest
+SkillRequirement "0..*" --> "1" Skill
+LearningResource "0..*" --> "1" Skill : develops >
+RecommendationRun "1" *-- "0..*" RecommendationResult
+RecommendationResult "0..*" --> "1" Career
+RecommendationResult "1" *-- "0..*" SkillComparison
+SkillComparison "0..*" --> "1" Skill
+ShortlistEntry "0..*" --> "1" Career
+User ..> Role
+User ..> Permission
+
+UserRepository <|.. InMemoryUserRepository
+AuthService --> "1" UserRepository
+AuthService ..> PasswordHasher
+AuthService ..> Validator
+AuthService ..> Session
+Session --> "0..1" User : currentUser
+
+CareerAppException <|-- ValidationException
+CareerAppException <|-- AuthenticationException
+CareerAppException <|-- AuthorizationException
+RuntimeException <|-- DataAccessException
+@enduml

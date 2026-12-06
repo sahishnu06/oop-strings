@@ -31,7 +31,7 @@ docs/DATABASE.md           tables, ER diagram, how to use the DAOs
 
 | Part | Owner |
 |---|---|
-| 1. Database and DAOs | |
+| 1. Database and DAOs |Azmain |
 | 2. Model, authentication and validation | |
 | 3. Recommendation engine and services | |
 | 4. GUI, screenshots and report | |

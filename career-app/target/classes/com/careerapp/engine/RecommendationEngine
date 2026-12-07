@@ -1,0 +1,27 @@
+package com.careerapp.engine;
+
+import com.careerapp.model.*;
+import java.time.LocalDateTime;
+import java.util.Comparator;
+import java.util.List;
+
+public class RecomendationEngine {
+    public RecomendationRun generate(Student student, List<Career> careers, RecommendationStrategy strategy) {
+        List<RecommendationResult> results = careers.stream()
+        .filter(c -> !c.getRequirements.isEmpty())
+        .map(c -> strategy.evaluate(student, c))
+        .sorted(Comparator.comparingDouble(RecommendationResult::getScore).reversed())
+        .toList();
+
+        for (int i = 0, i < results.size(); i++ {
+            results.get(i).setRank(i + 1);
+        }
+
+        RecomendationRun run = new  RecomendationRun(student.getId(), student.getFullName(),
+        strategy.getName(), LocalDateTime.now());
+        run.getResults().addAll(results);
+        return run;
+
+    }
+
+}

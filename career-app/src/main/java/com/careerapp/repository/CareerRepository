@@ -1,0 +1,13 @@
+package com.careerapp.repository;
+
+import com.careerapp.model.Career;
+import java.util.List;
+import java.util.Optional;
+
+public interface CareerRepository {
+    optional<Career> findById(int id);
+    List<Career> findAll();
+    Career create(Career career);
+    void update(Career career);
+    void delete(int id);
+}

@@ -1,0 +1,41 @@
+package com.careerapp.repository;
+
+import com.careerapp.model.Career;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+public class InMemoryCareerRepository implements CareerRepository {
+    private final Map<Integer, Career> store = new LinkedHashMap<>();
+    private int nextId = 1;
+
+    @Override
+    public Optional<Career> findById(int id) {
+        return Optional.ofNullable(store.get(id));
+    }
+
+    @Override
+    public List<Career> findAll() {
+        return new ArrayList<>(store.values());
+    }
+
+    @Override
+    public Career create(Career career) {
+        career.setId(nextId++);
+        store.put(career.getId(), career);
+        return career;
+    }
+
+    @Override
+    public void update(Career career) {
+        store.put(career.getId(), career);
+    }
+
+    @Override
+    public void delete(int id) {
+        store.remove(id);
+    }
+}

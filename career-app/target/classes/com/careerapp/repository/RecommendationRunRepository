@@ -1,0 +1,5 @@
+public interface RecommendationRunRepository {
+    Recommendation save(Recommendation run);
+    List<RecommendationRun> findByStudent(int studentId);
+    List<RecommendationRun> findAll();
+}

@@ -1,0 +1,11 @@
+package com.careerapp.engine;
+
+import com.careerapp.Career;
+import com.careerapp.model.RecommendationResult;
+import com.careerapp.model.Student;
+
+piblic interface RecomendationStrategy{
+    String getName();
+    RecommendationResult evaluate (Student student, Career career);
+    
+}

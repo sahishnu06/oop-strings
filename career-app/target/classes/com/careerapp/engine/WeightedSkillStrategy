@@ -1,0 +1,38 @@
+package com.careerapp.engine;
+
+import com.careerapp.model.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class WeightedSkillStrategy implements RecommendationStrategy {
+    private static final double SECTOR_BONUS = 5;
+    private static final double INTEREST_BONUS = 5;
+
+@Override
+
+public String getName() {
+    return "Weighted skill match"
+}
+
+@Override
+public RecommendationResult evaluate(Student student, Career career) {
+    List<SkillComparison> comparisons = new ArrayList<>();
+        double earned = 0;
+
+        for (SkillRequirement req : career.getRequirements()) {
+            ProficiencyLevel have = student.getProficiency(req.getSkill());
+            ProficiencyLevel need = req.getRequiredLevel();
+            comparisons.add(new SkillComparison(req.getSkill(), have, need));
+            earned += req.getWeight() * Math.min(have.getValue(), need.getValue()) / (double) need.getValue();
+        }
+        int totalWeight = career.getTotalWeight();
+        double score = totalWeight == 0 ? 0 : earned / totalWeight * 100;
+         // small bonuses so the student's preferences matter, capped at 100
+        if (student.getPreferredSectors().contains(career.getSector())) score += SECTOR_BONUS;
+        boolean sharesInterest = career.getRelatedInterests().stream()
+                .anyMatch(student.getInterests()::contains);
+        if (sharesInterest) score += INTEREST_BONUS;
+
+        return new RecommendationResult(career, Math.min(100, Math.round(score * 10) / 10.0), comparisons);
+    }
+}

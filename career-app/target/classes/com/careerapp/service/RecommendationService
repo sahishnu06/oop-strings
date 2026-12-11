@@ -1,0 +1,41 @@
+package com.careerapp.service;
+
+import com.careerapp.auth.Session;
+import com.careerapp.engine.*;
+import com.careerapp.exception.CareerAppException;
+import com.careerapp.exception.ValidationException;
+import com.careerapp.model.*;
+import com.careerapp.repository.*;
+import com.careerapp.util.Validator;
+import java.util.List;
+
+public class RecommendationService {
+    private final CareerRepository careers;
+    private final RecommendationRunRepository runs;
+    private final RecommendationEngine engine = new RecommendationEngine();
+
+    public RecommendationService(CareerRepository careers, RecommendationRunRepository runs) {
+        this.careers = careers;
+        this.runs = runs;
+    }
+
+    public RecommendationRun generate(RecommendationStrategy strategy) throws CareerAppException {
+        Student student = (Student) Session.require(Permission.GENERATE_RECOMMENDATIONS);
+        Validator.validateStudentProfile(student);
+        if (!student.hasSkills()) {
+            throw new ValidationException("Rate at least one skill before generating recommendations.");
+        }
+        return runs.save(engine.generate(student, careers.findAll(), strategy));
+    }
+
+    public List<RecommendationRun> getHistory() throws CareerAppException {
+        User user = Session.require(Permission.GENERATE_RECOMMENDATIONS);
+        return runs.findByStudent(user.getId());
+    }
+
+    /** Adviser view of every student's runs. */
+    public List<RecommendationRun> viewAllRuns() throws CareerAppException {
+        Session.require(Permission.VIEW_ALL_RECOMMENDATIONS);
+        return runs.findAll();
+    }
+}

@@ -1,0 +1,26 @@
+package com.careerapp.engine;
+
+import com.careerapp.model.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class SkillCoverageStrategy implements  RecomendationStrategy {
+    @Override 
+    public String grtName(){
+        return "Skill coverage";
+    }
+
+    @Override
+    public RecommendationResult evaluate(Student student, Career career) {
+        List<SkillComparison> comparisons = new ArrayList<>();
+        for (SkillRequirement req : career.getRequirements()) {
+            comparisons.add(new SkillComparison(req.getSkill(),
+                    student.getProficiency(req.getSkill()), req.getRequiredLevel()));
+        }
+        long met = comparisons.stream().filter(SkillComparison::isMet).count();
+        double score = comparisons.isEmpty() ? 0 : met * 100.0 / comparisons.size();
+        return new RecommendationResult(career, Math.round(score * 10) / 10.0, comparisons);
+
+    }
+
+}
